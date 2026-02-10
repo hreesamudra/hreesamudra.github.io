@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hree Putri Samudra | International Security & WMD Verification</title>
+    <meta name="description" content="Pre-doctoral researcher in international security and WMD verification, specialising in AI-enabled OSINT, nuclear risk, and regional security architectures from a Southeast Asian vantage point.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Serif+Text&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary: #0b1f3b;      /* deep navy */
+            --primary-soft: #172a45;
+            --accent: #18a999;      /* teal */
+            --accent-soft: #c4f1f9;
+            --bg: #f5f7fb;
+            --bg-alt: #ffffff;
+            --text: #1f2933;
+            --muted: #6b7280;
+            --border-soft: #e5e7eb;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: radial-gradient(circle at top left, #e0f2fe 0, #f5f7fb 40%, #f9fafb 100%);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'DM Serif Text', Georgia, 'Times New Roman', serif;
+            color: var(--primary);
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        a:hover {
+            color: #0f766e;
+            text-decoration: underline;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: rgba(11, 31, 59, 0.94) !important;
+            backdrop-filter: blur(16px);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 140px 0 110px;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 0% 0%, #38bdf8 0, #0b1f3b 40%, #020617 100%);
+            color: #f9fafb;
+        }
+
+        .hero::before,
+        .hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 999px;
+            filter: blur(40px);
+            opacity: 0.25;
+        }
+
+        .hero::before {
+            width: 380px;
+            height: 380px;
+            background: #22c55e;
+            top: -80px;
+            right: -60px;
+        }
+
+        .hero::after {
+            width: 320px;
+            height: 320px;
+            background: #38bdf8;
+            bottom: -100px;
+            left: -40px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            font-size: 0.9rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #a5b4fc;
+            font-weight: 500;
+        }
+
+        .hero-title {
+            font-size: clamp(2.4rem, 3.3vw, 3rem);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .hero-highlight {
+            color: #e0f2fe;
+        }
+
+        .hero-text {
+            font-size: 1rem;
+            color: #e5e7eb;
+            max-width: 560px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(148, 163, 184, 0.6);
+            color: #e5e7eb;
+        }
+
+        .hero-badge i {
+            color: #22c55e;
+        }
+
+        .hero-ctas .btn {
+            border-radius: 999px;
+            padding: 0.7rem 1.5rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .hero-ctas .btn-light {
+            color: #0b1120;
+        }
+
+        .hero-ctas .btn-outline-light {
+            border-width: 1px;
+        }
+
+        .hero-right-card {
+            position: relative;
+            z-index: 2;
+            border-radius: 28px;
+            padding: 1.5rem 1.5rem 1.2rem;
+            background: linear-gradient(135deg, rgba(15,23,42,0.97), rgba(8,47,73,0.96));
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(148, 163, 184, 0.5);
+            box-shadow: 0 24px 60px rgba(15,23,42,0.7);
+        }
+
+        .hero-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-profile img {
+            width: 76px;
+            height: 76px;
+            border-radius: 999px;
+            object-fit: cover;
+            border: 3px solid rgba(148, 163, 184, 0.9);
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .tag-pill {
+            padding: 0.2rem 0.65rem;
+            border-radius: 999px;
+            border: 1px solid rgba(148, 163, 184, 0.7);
+            font-size: 0.7rem;
+            color: #cbd5f5;
+        }
+
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0,1fr));
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .metric {
+            padding: 0.55rem 0.75rem;
+            border-radius: 16px;
+            border: 1px solid rgba(148, 163, 184, 0.4);
+            background: radial-gradient(circle at top left, rgba(56,189,248,0.16), rgba(15,23,42,0.9));
+        }
+
+        .metric-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #9ca3af;
+        }
+
+        .metric-value {
+            color: #e5e7eb;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* GENERIC SECTION */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title-wrap {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .section-kicker {
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 1.9rem;
+            margin-top: 0.4rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            font-size: 0.95rem;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* CARDS / PANELS */
+        .panel {
+            border-radius: 24px;
+            border: 1px solid var(--border-soft);
+            background: rgba(255,255,255,0.92);
+            box-shadow: 0 18px 45px rgba(15,23,42,0.08);
+            padding: 1.8rem 1.7rem;
+            height: 100%;
+        }
+
+        .panel-muted {
+            background: linear-gradient(135deg, #eff6ff, #ffffff);
+        }
+
+        .pill {
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: #0f766e;
+            font-size: 0.75rem;
+            padding: 0.2rem 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 600;
+        }
+
+        .item-heading {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .item-meta {
+            font-size: 0.8rem;
+            color: var(--muted);
+        }
+
+        .item-body {
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* KEY DOMAINS */
+        .domain-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(24,169,153,0.12);
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+
+        /* TIMELINE GRID */
+        .timeline-line {
+            border-left: 1.5px solid var(--border-soft);
+            margin-left: 0.6rem;
+            padding-left: 1.4rem;
+        }
+
+        .timeline-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            background: var(--accent);
+            position: relative;
+            left: -6px;
+            top: 3px;
+        }
+
+        /* TAG CLOUD / CHIPS */
+        .chip-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .chip {
+            border-radius: 999px;
+            border: 1px dashed rgba(148,163,184,0.9);
+            padding: 0.3rem 0.7rem;
+            font-size: 0.8rem;
+            background: rgba(255,255,255,0.9);
+        }
+
+        /* ACCORDIONS OVERRIDE */
+        .accordion-button {
+            background-color: #f9fafb;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .accordion-button:not(.collapsed) {
+            background-color: #e0f2fe;
+            color: var(--primary);
+        }
+
+        /* FOOTER / CONTACT */
+        footer {
+            background: #020617;
+            color: #d1d5db;
+            padding: 40px 0 30px;
+            font-size: 0.85rem;
+        }
+
+        /* BACK TO TOP */
+        #backToTop {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 30;
+            border-radius: 999px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 42px;
+            height: 42px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 18px 40px rgba(15,23,42,0.4);
+        }
+        #backToTop:hover {
+            background: #020617;
+        }
+
+        /* RESPONSIVE TWEAKS */
+        @media (max-width: 992px) {
+            .hero {
+                text-align: center;
+            }
+            .hero-text {
+                margin: 0 auto;
+            }
+            .hero-right-card {
+                margin-top: 2.5rem;
+            }
+            .hero-profile {
+                justify-content: center;
+            }
+            .hero-metrics {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section {
+                padding: 64px 0;
+            }
+            .hero-ctas .btn {
+                display: block;
+                width: 100%;
+                margin-bottom: 0.6rem;
+            }
+        }
+    </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="80">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="navbar">
+    <div class="container">
+        <a class="navbar-brand" href="#top">HREE P. SAMUDRA</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="#about">Profile</a></li>
+                <li class="nav-item"><a class="nav-link" href="#domains">Focus Areas</a></li>
+                <li class="nav-item"><a class="nav-link" href="#research">Research</a></li>
+                <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+                <li class="nav-item"><a class="nav-link" href="#presentations">Talks</a></li>
+                <li class="nav-item"><a class="nav-link" href="#publications">Writing</a></li>
+                <li class="nav-item"><a class="nav-link" href="#education">Training</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+    <div class="container hero-content">
+        <div class="row align-items-center">
+            <!-- LEFT -->
+            <div class="col-lg-7 mb-4 mb-lg-0">
+                <div class="mb-3 hero-badge">
+                    <i class="bi bi-broadcast-pin"></i>
+                    <span>International Security · WMD Verification · OSINT</span>
+                </div>
+                <div class="hero-subtitle mb-2">Jakarta · Indo-Pacific vantage point</div>
+                <h1 class="hero-title">
+                    Pre-doctoral researcher tracking<br>
+                    <span class="hero-highlight">nuclear risk and verification breakdown</span>
+                    in a three-power world.
+                </h1>
+                <p class="hero-text mb-4">
+                    I combine continuous OSINT and commercial satellite imagery monitoring with scenario design,
+                    wargaming, and foresight methods to translate complex technical signals into actionable monthly
+                    assessments for CTBTO, NPT, and BWC processes—anchored in Southeast Asian perspectives on alliance
+                    assurance, crisis stability, and treaty-based risk reduction.
+                </p>
+
+                <div class="hero-ctas d-flex flex-wrap align-items-center gap-2 mb-3">
+                    <a href="cv.pdf" class="btn btn-light btn-lg">
+                        <i class="bi bi-download me-2"></i> Download CV
+                    </a>
+                    <a href="#research" class="btn btn-outline-light btn-lg">
+                        View research & monitoring
+                    </a>
+                </div>
+                <div class="text-sm text-light" style="font-size:0.85rem;">
+                    Currently: CTBTO Research Fellow · Policy Cycle Member, BASIC NPT Futures ·
+                    Finalist, Stanley Center Nuclear Weapons Policy Accelerator.
+                </div>
+            </div>
+
+            <!-- RIGHT CARD -->
+            <div class="col-lg-5">
+                <div class="hero-right-card">
+                    <div class="hero-profile">
+                        <img src="profile.jpg" alt="Portrait of Hree Putri Samudra">
+                        <div>
+                            <div class="fw-semibold" style="color:#e5e7eb;">Hree Putri Samudra</div>
+                            <div style="font-size:0.8rem;color:#9ca3af;">International Security · WMD Verification · OSINT</div>
+                            <div style="font-size:0.8rem;color:#9ca3af;">Jakarta · Indonesia</div>
+                        </div>
+                    </div>
+
+                    <div class="hero-tags">
+                        <span class="tag-pill">AI‑enabled verification</span>
+                        <span class="tag-pill">OSINT & satellite imagery</span>
+                        <span class="tag-pill">Indo‑Pacific nuclear order</span>
+                        <span class="tag-pill">UN‑centred multilateralism</span>
+                    </div>
+
+                    <div class="hero-metrics">
+                        <div class="metric">
+                            <div class="metric-label">Selective fellowships</div>
+                            <div class="metric-value">CTBTO · NTI · ISODARCO · EUNPDC/SIPRI</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Regimes & forums</div>
+                            <div class="metric-value">NPT · CTBT · BWC · TPNW · ASEAN</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Regions monitored</div>
+                            <div class="metric-value">Indo‑Pacific · Korean Peninsula · Euro‑Atlantic</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Methods</div>
+                            <div class="metric-value">OSINT · wargaming · foresight · institutional analysis</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- ABOUT / PROFILE -->
+<section id="about" class="section">
+    <div class="container">
+        <div class="section-title-wrap">
+            <div class="section-kicker">Profile</div>
+            <h2 class="section-title">From Jakarta to multilateral verification rooms</h2>
+            <p class="section-subtitle">
+                I work at the intersection of technical verification, strategic stability, and institutional design—
+                asking what happens when AI‑enabled sensing and fragile nuclear architectures meet political crises.
+            </p>
+        </div>
+
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-7">
+                <div class="panel panel-muted">
+                    <p class="mb-3">
+                        My work centres on how AI‑enabled verification and regional security architectures shape nuclear
+                        risk and escalation dynamics in the Indo‑Pacific and Euro‑Atlantic. I maintain continuous
+                        monitoring of nuclear‑relevant political, technological, and doctrinal developments, feeding
+                        structured monthly briefs into multilateral processes such as the CTBTO, NPT, and BWC.
+                    </p>
+                    <p class="mb-3">
+                        From a Southeast Asian vantage point, I specialise in alliance assurance, crisis stability, and
+                        treaty‑based risk reduction, with a particular focus on how verification underpins the
+                        legitimacy of UN‑centred collective security arrangements. I am especially interested in
+                        algorithmic brittleness in verification regimes and the politics of "verification collapse"
+                        under three‑power nuclear competition.
+                    </p>
+                    <p class="mb-0">
+                        I work fluently across technical and policy communities—translating open‑source signals
+                        (commercial satellite imagery, media, expert commentary, official statements) into concise,
+                        decision‑relevant assessments for policymakers, diplomats, and civil society coalitions.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="panel">
+                    <div class="mb-2 pill">Contact</div>
+                    <div class="mb-2"><i class="bi bi-geo-alt me-2"></i>Jakarta, Indonesia</div>
+                    <div class="mb-2"><i class="bi bi-envelope me-2"></i><a href="mailto:samudra9@sas.upenn.edu">samudra9@sas.upenn.edu</a></div>
+                    <div class="mb-2"><i class="bi bi-phone me-2"></i>+62 851‑5920‑2114</div>
+                    <div class="mb-3"><i class="bi bi-linkedin me-2"></i><a href="https://linkedin.com/in/putrisamudrx" target="_blank" rel="noreferrer">linkedin.com/in/putrisamudrx</a></div>
+                    <hr>
+                    <div class="mb-2 pill">Languages</div>
+                    <div style="font-size:0.9rem;">
+                        Bahasa Indonesia (Native) · English (Full Professional) · Arabic (Basic) · French (A2, ongoing intensive study)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- KEY DOMAINS / COMPETENCIES -->
+<section id="domains" class="section" style="background: var(--bg-alt);">
+    <div class="container">
+        <div class="section-title-wrap">
+            <div class="section-kicker">Key domains</div>
+            <h2 class="section-title">Where I work in the nuclear risk ecosystem</h2>
+            <p class="section-subtitle">
+                My portfolio spans continuous OSINT monitoring, AI‑enabled verification design, and institutional
+                reforms for more resilient multilateral arms control.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="panel h-100">
+                    <div class="domain-icon"><i class="bi bi-radar"></i></div>
+                    <h4 class="h5 mb-2">OSINT & satellite monitoring</h4>
+                    <p class="small text-muted mb-2">
+                        Nuclear‑relevant developments across Indo‑Pacific, Korean Peninsula, and Euro‑Atlantic.
+                    </p>
+                    <ul class="small mb-0">
+                        <li>Media, official statements, expert commentary</li>
+                        <li>Commercial satellite imagery for verification</li>
+                        <li>Baseline building and escalation indicators</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="panel h-100">
+                    <div class="domain-icon"><i class="bi bi-cpu"></i></div>
+                    <h4 class="h5 mb-2">Verification & AI governance</h4>
+                    <p class="small text-muted mb-2">
+                        Designing safeguards for AI‑enabled sensing and dual‑use systems.
+                    </p>
+                    <ul class="small mb-0">
+                        <li>CTBT, NPT, BWC, TPNW architectures</li>
+                        <li>AI‑enabled sensing, early‑warning, dual‑use risks</li>
+                        <li>Equity, trust, and legitimacy in verification regimes</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="panel h-100">
+                    <div class="domain-icon"><i class="bi bi-diagram-3"></i></div>
+                    <h4 class="h5 mb-2">Strategic stability & institutions</h4>
+                    <p class="small text-muted mb-2">
+                        How fragile institutions behave under crisis and three‑power competition.
+                    </p>
+                    <ul class="small mb-0">
+                        <li>Alliance assurance & crisis stability</li>
+                        <li>SEANWFZ & regional nuclear‑free zones under stress</li>
+                        <li>UN/ASEAN multilateral governance & reform</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Key competencies chips -->
+        <div class="mt-4">
+            <div class="pill mb-2">Key competencies</div>
+            <div class="chip-cloud">
+                <span class="chip">OSINT monitoring & assessment</span>
+                <span class="chip">Commercial satellite imagery analysis</span>
+                <span class="chip">Scenario design & wargaming</span>
+                <span class="chip">Strategic foresight & early warning</span>
+                <span class="chip">WMD verification architectures</span>
+                <span class="chip">Nuclear command‑and‑control concepts</span>
+                <span class="chip">Mixed‑methods IR research</span>
+                <span class="chip">AI governance in dual‑use sensing</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CURRENT RESEARCH & LEADERSHIP -->
+<section id="research" class="section">
+    <div class="container">
+        <div class="section-title-wrap">
+            <div class="section-kicker">Current research & leadership</div>
+            <h2 class="section-title">Designing verification and governance for a stressed nuclear order</h2>
+            <p class="section-subtitle">
+                My current work examines how emerging technologies and institutional design choices can either stabilise
+                or destabilise nuclear risk at regional and global levels.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- UNODA Y4D/YPS -->
+            <div class="col-md-6 col-lg-4">
+                <div class="panel h-100">
+                    <div class="pill mb-2">UNODA · Youth for Disarmament</div>
+                    <div class="item-heading">Contributor, Y4D & YPS Thematic Paper</div>
+                    <div class="item-meta mb-2">Jan 2026 – Present</div>
+                    <div class="item-body small">
+                        Selected as 1 of 20 global alumni to co‑author a flagship thematic paper operationalising
+                        synergies between Youth, Peace and Security and disarmament agendas. Co‑designed the
+                        "Five‑Bridge" analytical framework to de‑silo disarmament from peacebuilding, anchoring the
+                        paper on the Policy Bridge to target institutional change within UN peace and security
+                        architecture.
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTBTO Fellow -->
+            <div class="col-md-6 col-lg-4">
+                <div class="panel h-100">
+                    <div class="pill mb-2">CTBTO</div>
+                    <div class="item-heading">Research Fellow, Comprehensive Nuclear‑Test‑Ban Treaty Organization</div>
+                    <div class="item-meta mb-2">Aug 2025 – Present · Vienna / Remote</div>
+                    <div class="item-body small">
+                        Investigating how OSINT, machine learning, commercial satellite imagery, and secure cloud
+                        infrastructure can strengthen CTBT verification while managing risks to equity, trust, and
+                        regime legitimacy. Co‑authoring policy proposals for governance safeguards around AI‑enabled
+                        analytics integration, with a focus on avoiding capability gaps between states with and without
+                        national technical means. Conducts regular open‑source monitoring and synthesises findings into
+                        structured briefs that underpin scenario design and early warning discussions.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stanley Center -->
+            <div class="col-md-6 col-lg-4">
+                <div class="panel h-100">
+                    <div class="pill mb-2">Stanley Center</div>
+                    <div class="item-heading">Finalist, Accelerator Initiative on Nuclear Weapons Policy</div>
+                    <div class="item-meta mb-2">Feb 2026 – Present</div>
+                    <div class="item-body small">
+                        Selected for a small global cohort of early‑career researchers focused on nuclear weapons
+                        policy, strategic stability, and public engagement. Using the programme to refine a research
+                        agenda on AI‑enabled verification, alliance assurance, and nuclear order in a three‑power world,
+                        supported by mentorship from senior policy practitioners.
+                    </div>
+                </div>
+            </div>
+
+            <!-- BASIC NPT Futures -->
+            <div class="col-md-6 col-lg-4">
+                <div class="panel h-100">
+                    <div class="pill mb-2">BASIC · NPT Futures</div>
+                    <div class="item-heading">Policy Cycle Member, "Order or Anarchy"</div>
+                    <div class="item-meta mb-2">Oct 2025 – Present</div>
+                    <div class="item-body small">
+                        Selected as 1 of 5 from hundreds of applicants to co‑lead the "Order or Anarchy: Mapping the
+                        Trajectory of Global Nuclear Governance (2026‑2050)" project. Applies advanced scenario
+                        methodology to map critical drivers and develop policy recommendations for the 2026 NPT Review
+                        Conference, including a standing expert body on AI in nuclear command and control,
+                        safeguards‑by‑design for advanced reactors, and a professional NPT technical secretariat as part
+                        of broader UN Charter and Security Council reform debates.
+                    </div>
+                </div>
+            </div>
+
+            <!-- TPNW Youth -->
+            <div class="col-md-6 col-lg-4">
+                <div class="panel h-100">
+                    <div class="pill mb-2">Youth for TPNW</div>
+                    <div class="item-heading">Asia‑Pacific Regional Coordinator</div>
+                    <div class="item-meta mb-2">Aug 2025 – Present</div>
+                    <div class="item-body small">
+                        Leads a policy coordination network of ~300 regional specialists across South, East, and
+                        Southeast Asia and the Pacific. Established analytical units on South Asia strategic stability,
+                        East Asia extended deterrence, and Southeast Asia proliferation risks; develops region‑specific
+                        disarmament frameworks linked to TPNW implementation debates.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Glasgow Atomic Anxiety -->
+            <div class="col-md-6 col-lg-4">
+                <div class="panel h-100">
+                    <div class="pill mb-2">University of Glasgow</div>
+                    <div class="item-heading">Non‑Resident Fellow, Atomic Anxiety in the New Nuclear Age</div>
+                    <div class="item-meta mb-2">Jan 2025 – Jan 2026</div>
+                    <div class="item-body small">
+                        Conducted institutional analysis of regional nuclear‑free zone verification frameworks under
+                        crisis conditions, focusing on SEANWFZ operational capacity constraints amid emerging threats
+                        such as nuclear submarine deployments and verification gaps. Examined how consensus mechanisms
+                        perform when member‑state interests diverge and why peacetime frameworks often falter during
+                        strategic crises.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EXPERIENCE (GROUPED) -->
+<section id="experience" class="section" style="background: var(--bg-alt);">
+    <div class="container">
+        <div class="section-title-wrap">
+            <div class="section-kicker">Work & professional experience</div>
+            <h2 class="section-title">From refugee camps and presidential offices to Palais des Nations</h2>
+            <p class="section-subtitle">
+                I move between field‑level peacebuilding, high‑risk humanitarian settings, policy journalism, and
+                multilateral disarmament diplomacy—bringing grounded experience into nuclear policy debates.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Nuclear / Biosecurity / Arms Control -->
+            <div class="col-lg-6">
+                <div class="panel">
+                    <div class="pill mb-3">Nuclear, biosecurity & arms control</div>
+                    <div class="timeline-line">
+                        <div class="timeline-dot"></div>
+                        <div class="mb-3">
+                            <div class="item-heading">Selected Delegate, NTI Next Generation Biosecurity Delegation</div>
+                            <div class="item-meta">Nuclear Threat Initiative · BWC Working Group · Oct – Dec 2025</div>
+                            <div class="item-body small">
+                                Selected as 1 of 10 global early‑career professionals to participate in the BWC Working
+                                Group session in Geneva. Co‑authored the UNODA‑published report
+                                "Reflections and a Call for Action: Youth Perspectives on the BWC," leading the
+                                Compliance and Verification section and drafting proposals for peer‑review mechanisms,
+                                Global South capacity‑building, and strengthened confidence‑building measures.
+                            </div>
+                        </div>
+
+                        <div class="timeline-dot"></div>
+                        <div class="mb-3">
+                            <div class="item-heading">Consultant, Asia‑Pacific Arms Control Strategy</div>
+                            <div class="item-meta">International Action Network on Small Arms (IANSA) · Mar 2025</div>
+                            <div class="item-body small">
+                                Mapped cross‑regional data on SALW governance, emerging technology threats
+                                (3D‑printed firearms, autonomous weapons systems), and trafficking patterns into concise,
+                                implementation‑focused strategy documents to support regional coordination.
+                            </div>
+                        </div>
+
+                        <div class="timeline-dot"></div>
+                        <div class="mb-3">
+                            <div class="item-heading">NASS Fellow</div>
+                            <div class="item-meta">Young Professionals in Foreign Policy Tokyo · Nov 2023</div>
+                            <div class="item-body small">
+                                Selected as 1 of 15 fellows for a high‑level strategic‑stability cohort on Northeast
+                                Asia. Presented research findings to 250+ stakeholders and developed actionable
+                                recommendations on U.S.–Japan–ROK trilateral coordination and nuclear risk reduction.
+                            </div>
+                        </div>
+
+                        <div class="timeline-dot"></div>
+                        <div class="mb-1">
+                            <div class="item-heading">Co‑Chair, Humanitarian Disarmament & Inclusive Governance WG</div>
+                            <div class="item-meta">BASIC · Jul 2023 – Jul 2024</div>
+                            <div class="item-body small">
+                                Led an international working group on NPT governance frameworks. Co‑authored
+                                "Forging a New Frontier," proposing collaborative funding for Global South participation,
+                                mandatory diversity quotas, youth participation platforms, and robust DEI‑focused M&E.
+                                Recommendations fed into NPT PrepCom and 2026 Review Conference preparations.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Peacebuilding, Journalism, Government -->
+            <div class="col-lg-6">
+                <div class="panel">
+                    <div class="pill mb-3">Peacebuilding, journalism & government</div>
+                    <div class="timeline-line">
+                        <div class="timeline-dot"></div>
+                        <div class="mb-3">
+                            <div class="item-heading">Indonesia Correspondent</div>
+                            <div class="item-meta">The ASEAN Frontier · Apr 2025 – Present</div>
+                            <div class="item-body small">
+                                Lead contributor on Indonesia’s governance and security, producing policy‑focused
+                                analysis for regional and national audiences. Transforms large daily information flows
+                                into timely, sourced long‑form articles on sensitive issues such as maritime disputes and
+                                ASEAN centrality.
+                            </div>
+                        </div>
+
+                        <div class="timeline-dot"></div>
+                        <div class="mb-3">
+                            <div class="item-heading">Peacebuilding Project Associate – Asia Pacific</div>
+                            <div class="item-meta">Global Network of Women Peacebuilders · Mar 2023 – Jul 2025</div>
+                            <div class="item-body small">
+                                Co‑managed a 10‑country ASEAN WPS and humanitarian portfolio (CAD 840,251 + USD 213,319),
+                                delivering 100% implementation with zero financial variance and 213% performance against
+                                targets. Operated in high‑risk environments (Rohingya camps, Thailand–Myanmar border),
+                                coordinating with authorities and CSOs amid curfews, internet shutdowns, floods, and
+                                political unrest. Designed Training‑of‑Trainers models and regional MEL frameworks for
+                                ASEAN WPS implementation.
+                            </div>
+                        </div>
+
+                        <div class="timeline-dot"></div>
+                        <div class="mb-3">
+                            <div class="item-heading">Staff Intern, Political Affairs & Conflict Policy</div>
+                            <div class="item-meta">Executive Office of the President of Indonesia (KSP) · Jul 2023</div>
+                            <div class="item-body small">
+                                Selected for the Presidential Staff School (Batch 2) with &lt;0.05% acceptance rate
+                                (35 of 66,239 applicants). Produced internal briefs on conflict dynamics in Papua
+                                (including arms trafficking and IHL considerations) and supported inter‑agency
+                                coordination on agrarian reform, defence industrialisation, and youth policy.
+                            </div>
+                        </div>
+
+                        <div class="timeline-dot"></div>
+                        <div class="mb-1">
+                            <div class="item-heading">National & Regional Security Analyst Intern</div>
+                            <div class="item-meta">LAB45 · Asian Politics and Security Division · Apr – Jul 2022</div>
+                            <div class="item-body small">
+                                Monitored shifts in US–China economic and strategic postures using HS2‑level trade data,
+                                policy documents, and media reporting, feeding into risk assessments of Indonesia’s
+                                critical supply chain vulnerabilities. Produced domestic security intelligence through
+                                stakeholder mapping and narrative tracking on sensitive defence debates.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SELECTED PRESENTATIONS & WORKING PAPERS -->
+<section id="presentations" class="section">
+    <div class="container">
+        <div class="section-title-wrap">
+            <div class="section-kicker">Talks & manuscripts</div>
+            <h2 class="section-title">Presenting verification collapse and nuclear order debates</h2>
+            <p class="section-subtitle">
+                I present work at transatlantic conferences on verification failure, alliance reassurance, and compliance
+                ecosystems in a post–New START, three‑power world.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="panel h-100">
+                    <div class="pill mb-2">Invited presentations</div>
+                    <ul class="small mb-0">
+                        <li class="mb-2">
+                            <strong>Alva Myrdal Centre Conference 2026: Building Blocks for Disarmament</strong>,
+                            Uppsala University (Jun 2026) – "The Death of Shared Meaning: Epistemological Collapse and
+                            the Failure of Verification in a Multipolar Nuclear Order" (fully funded).
+                        </li>
+                        <li class="mb-2">
+                            <strong>America in the World Consortium Young Scholars Conference</strong>,
+                            University of Texas at Austin (Mar 2026) – "Verification Collapse as U.S. Strategic Crisis:
+                            When Allies Cannot Verify Command Resilience" (fully funded).
+                        </li>
+                        <li class="mb-2">
+                            <strong>9th Student/Young Pugwash Conference</strong>, London (Mar 2026) –
+                            "After New START: Building Compliance Ecosystems for WMD Control in a Three‑Power World"
+                            (fully funded).
+                        </li>
+                        <li>
+                            <strong>NTI Next Generation Biosecurity Delegation</strong>, Palais des Nations, Geneva
+                            (Dec 2025) – Poster: "From Monitoring Gaps to Trust: A Peer‑Review Framework for AI‑Enabled
+                            Dual‑Use Biotechnology Governance."
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="panel h-100">
+                    <div class="pill mb-2">Working papers / under review</div>
+                    <ul class="small mb-3">
+                        <li>
+                            <strong>Escalatory Peace Institutions: AI and the Indo‑Pacific Nuclear Order</strong> –
+                            Submitted to Cambridge Forum on AI: Culture and Society (Cambridge University Press),
+                            themed issue on AI, Militarism, and Security (Feb 2026).
+                        </li>
+                    </ul>
+                    <div class="pill mb-2">Verification watch (concept)</div>
+                    <p class="small mb-2">
+                        I maintain a structured "Verification Watch" stream, combining OSINT and commercial satellite
+                        imagery to track nuclear‑relevant developments and feed scenario design and early‑warning
+                        discussions.
+                    </p>
+                    <table class="table table-sm small mb-0">
+                        <thead>
+                        <tr>
+                            <th scope="col">Date</th>
+                            <th scope="col">Region</th>
+                            <th scope="col">Development</th>
+                            <th scope="col">Significance</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>Jan 2026</td>
+                            <td>Korean Peninsula</td>
+                            <td>Open‑source indicators of missile‑related activity (illustrative)</td>
+                            <td>Implications for CTBT verification narratives and alliance reassurance</td>
+                        </tr>
+                        <!-- You can add real, unclassified examples here later -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PUBLICATIONS & POLICY WRITING -->
+<section id="publications" class="section" style="background: var(--bg-alt);">
+    <div class="container">
+        <div class="section-title-wrap">
+            <div class="section-kicker">Policy & public writing</div>
+            <h2 class="section-title">Bridging technical verification debates with public nuclear discourse</h2>
+            <p class="section-subtitle">
+                I write for policy think tanks, peer‑reviewed outlets, and major newspapers to connect nuclear governance
+                questions to Southeast Asian publics and Global South diplomacy.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="panel h-100">
+                    <div class="pill mb-2">Selected publications</div>
+                    <ul class="small mb-0">
+                        <li class="mb-2">
+                            "Atomic Anxiety and the Southeast Asia Nuclear Weapon Free Zone" |
+                            Atomic Anxiety Fellows Blog, University of Glasgow (Nov 2025).
+                        </li>
+                        <li class="mb-2">
+                            Co‑author, "Forging a New Frontier: Strengthening the Humanitarian Impacts Agenda for
+                            Inclusive and Effective Non‑Proliferation under the NPT" | BASIC EVN (2024).
+                        </li>
+                        <li class="mb-2">
+                            "How Indonesia Can Lead in Revitalizing the NPT" | The Jakarta Post (May 2025).
+                        </li>
+                        <li class="mb-2">
+                            "Indonesia Can Spearhead Gender‑Inclusive Disarmament Initiative" | The Jakarta Post (Mar 2024).
+                        </li>
+                        <li class="mb-2">
+                            "A Warning From Hiroshima‑Nagasaki's Black Rain for ASEAN" | The Jakarta Post (Jun 2025).
+                        </li>
+                        <li>
+                            "Towards a New ASEAN Regionalism: Navigating the Outlook on Indo‑Pacific in Post‑RCEP
+                            Beyond 2020" | Insignia Journal of International Relations (2022).
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="panel h-100">
+                    <div class="pill mb-2">Technical & research competencies</div>
+                    <ul class="small mb-3">
+                        <li>OSINT and commercial satellite imagery analysis for verification and institutional risk assessment.</li>
+                        <li>Wargaming and simulation design for crisis decision‑making and escalation dynamics.</li>
+                        <li>Qualitative and mixed‑methods research (process tracing, elite interviews, basic statistics).</li>
+                        <li>Nuclear strategy, deterrence, and alliance assurance in Indo‑Pacific and Euro‑Atlantic regions.</li>
+                        <li>AI governance in dual‑use sensing (imagery, biosecurity, undersea systems).</li>
+                    </ul>
+
+                    <!-- Optional image slot for aesthetics -->
+                    <!-- Place an image named "conference.jpg" in the same folder if you want this visual -->
+                    <figure class="mb-0">
+                        <img src="conference.jpg" alt="Speaking at an international disarmament forum" class="img-fluid rounded-4 border" style="border-color: var(--border-soft)!important;">
+                        <figcaption class="small text-muted mt-2">
+                            Presenting youth‑driven verification and governance ideas at multilateral disarmament forums.
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION & TRAINING -->
+<section id="education" class="section">
+    <div class="container">
+        <div class="section-title-wrap">
+            <div class="section-kicker">Education & intensive training</div>
+            <h2 class="section-title">Building an interdisciplinary toolkit for verification and institutional analysis</h2>
+            <p class="section-subtitle">
+                My training spans nuclear strategy, WMD governance, institutional analysis, and leadership in security
+                sectors—across Europe, North America, and Asia‑Pacific.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="panel">
+                    <div class="timeline-line">
+                        <div class="timeline-dot"></div>
+                        <div class="mb-3">
+                            <div class="item-heading">Participant, EUNPDC/SIPRI – WMD Non‑Proliferation and Disarmament in a Changing World</div>
+                            <div class="item-meta">Jan 2026</div>
+                            <div class="item-body small">
+                                Selected as 1 of 15 participants for an intensive programme covering WMD governance,
+                                verification (NPT/IAEA safeguards, CTBT, CWC/OPCW, BWC), and cross‑cutting technological
+                                risks (AI misuse, quantum, export controls). Coursework on space security, counter‑space
+                                capabilities, and space‑nuclear entanglement under the Outer Space Treaty.
+                            </div>
+                        </div>
+
+                        <div class="timeline-dot"></div>
+                        <div class="mb-3">
+                            <div class="item-heading">Participant, 64th ISODARCO Winter Course</div>
+                            <div class="item-meta">Andalo, Italy · Jan 2026</div>
+                            <div class="item-body small">
+                                Week‑long intensive on nuclear strategy and emerging technology risks, with faculty from
+                                MIT, Harvard Belfer Center, SIPRI, Carnegie, and Pugwash. Focused on hypersonic systems,
+                                cyber threats, and AI‑driven compression of decision timelines, informing a theoretical
+                                framework on algorithmic brittleness in verification regimes.
+                            </div>
+                        </div>
+
+                        <div class="timeline-dot"></div>
+                        <div class="mb-3">
+                            <div class="item-heading">Australia Awards – Women in Leadership in the Security Sector</div>
+                            <div class="item-meta">Deakin University · Aug 2024 – Jan 2025</div>
+                            <div class="item-body small">
+                                Selected as 1 of 25 from 200+ national applications for an intensive leadership
+                                programme benchmarking security‑sector reforms with senior Australian officials across
+                                defence, intelligence, and law enforcement.
+                            </div>
+                        </div>
+
+                        <div class="timeline-dot"></div>
+                        <div class="mb-3">
+                            <div class="item-heading">Don Lavoie Fellow, Hayek Program in Political Economy</div>
+                            <div class="item-meta">Mercatus Center, George Mason University · Aug 2023 – Jun 2024</div>
+                            <div class="item-body small">
+                                Online seminar series on institutional analysis and governance (Austrian, Virginia,
+                                Bloomington schools), sharpening tools to analyse incentives, information asymmetries,
+                                and collective‑action problems in multilateral policy processes.
+                            </div>
+                        </div>
+
+                        <div class="timeline-dot"></div>
+                        <div class="mb-3">
+                            <div class="item-heading">BA, International Relations</div>
+                            <div class="item-meta">Universitas Padjadjaran, Indonesia · Aug 2018 – Jul 2023 · GPA 3.78/4.00</div>
+                            <div class="item-body small">
+                                Best Academic Student (UNPAD Awards 2021). Coursework in global and national security,
+                                conflict management, diplomacy, global governance, and quantitative/qualitative/big‑data
+                                methods. Thesis on PRC soft power in ASEAN through health cooperation (2017–2021).
+                            </div>
+                        </div>
+
+                        <div class="timeline-dot"></div>
+                        <div class="mb-1">
+                            <div class="item-heading">International Guest Student (IISMA Scholar)</div>
+                            <div class="item-meta">University of Pennsylvania · Aug – Dec 2021</div>
+                            <div class="item-body small">
+                                Selected among 30 from 10,000+ applicants. Coursework in East Asian diplomacy, Chinese
+                                politics, and modern political theory with a focus on strategic stability and security
+                                architecture. Engaged with Perry World House and the Alexander Hamilton Society on great
+                                power competition, nuclear strategy, and U.S. Indo‑Pacific policy.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Small map/visual column -->
+            <div class="col-lg-5">
+                <div class="panel h-100">
+                    <div class="pill mb-2">Geographies & vantage point</div>
+                    <p class="small">
+                        I approach nuclear governance from Jakarta, working across Indo‑Pacific, Euro‑Atlantic, and
+                        multilateral hubs (Vienna, Geneva, New York), with a focus on how Global South perspectives and
+                        institutional constraints shape verification and crisis responses.
+                    </p>
+                    <!-- Optional illustrative image: place "map-indo-pacific.jpg" if you want -->
+                    <figure class="mb-0">
+                        <img src="map-indo-pacific.jpg" alt="Indicative map of Indo-Pacific and Euro-Atlantic focus regions" class="img-fluid rounded-4 border" style="border-color: var(--border-soft)!important;">
+                        <figcaption class="small text-muted mt-2">
+                            Core regions of analysis: Indo‑Pacific, Korean Peninsula, and Euro‑Atlantic nuclear
+                            architectures, viewed from a Southeast Asian vantage point.
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section" style="background: var(--bg-alt);">
+    <div class="container">
+        <div class="section-title-wrap">
+            <div class="section-kicker">Contact</div>
+            <h2 class="section-title">Collaborations, inquiries & supervision</h2>
+            <p class="section-subtitle">
+                I welcome conversations with researchers, policymakers, journalists, and civil society networks working
+                on verification, nuclear governance, and emerging technology risks.
+            </p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-md-7">
+                <div class="panel text-center">
+                    <p class="mb-4">
+                        For speaking, research collaborations, or media requests, the best way to reach me is via email
+                        or LinkedIn. I am especially interested in projects connecting Global South perspectives to
+                        debates on AI‑enabled verification and the future of the nuclear order.
+                    </p>
+                    <div class="d-flex flex-wrap justify-content-center gap-3 mb-3">
+                        <a href="mailto:samudra9@sas.upenn.edu" class="btn btn-dark">
+                            <i class="bi bi-envelope me-2"></i>Email
+                        </a>
+                        <a href="https://linkedin.com/in/putrisamudrx" target="_blank" rel="noreferrer" class="btn btn-outline-dark">
+                            <i class="bi bi-linkedin me-2"></i>LinkedIn
+                        </a>
+                        <a href="cv.pdf" class="btn btn-outline-dark">
+                            <i class="bi bi-file-earmark-text me-2"></i>Download CV
+                        </a>
+                    </div>
+                    <div class="small text-muted">
+                        Currently based in Jakarta with regular engagement in European and multilateral forums.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container text-center">
+        <div class="mb-1">&copy; 2026 Hree Putri Samudra.</div>
+        <div>International security · WMD verification · Indo‑Pacific nuclear order.</div>
+    </div>
+</footer>
+
+<!-- BACK TO TOP BUTTON -->
+<button id="backToTop" aria-label="Back to top">
+    <i class="bi bi-arrow-up-short fs-4"></i>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Back to top visibility
+    const backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) {
+            backToTop.style.display = 'flex';
+        } else {
+            backToTop.style.display = 'none';
+        }
+    });
+    backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+</script>
+
+</body>
+</html>
